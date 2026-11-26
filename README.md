@@ -1,9 +1,9 @@
 # Nova Retail Sales Performance Analysis
 
 ## Project Overview
-This project analyzes a sample retail sales dataset for Nova Retail covering January to March 2026. The goal is to assess sales and profitability, validate data quality, and identify performance patterns across regions, products, and months.
+This project analyzes a sample retail sales dataset for Nova Retail covering January to March 2026. The objective is to assess sales and profitability, validate data quality, and identify performance patterns across products, regions, and months.
 
-> **Dataset note:** Nova Retail is a fictional training case. The dataset contains 20 sample transactions and all monetary values are in EGP.
+> **Dataset note:** Nova Retail is a fictional training case. The dataset contains 20 sample transactions, and all monetary values are in EGP.
 
 ## Tools Used
 - **Microsoft Excel:** Data preparation, PivotTables, interactive dashboard, and slicers.
@@ -24,7 +24,7 @@ The SQL cleaning script includes checks for:
 - Date range and year consistency
 - Non-positive quantities, unit prices, and unit costs
 - Consistency of calculated Revenue, Total_Cost, and Profit
-- Unusual numeric ranges and basic business logic (unit cost compared with unit price)
+- Unusual numeric ranges and basic business logic, including unit cost compared with unit price
 
 The working table was kept separate from the original imported table.
 
@@ -68,7 +68,7 @@ Nova-Retail-Sales-Analysis/
 └── Nova_Retail_Sales_Dashboard.xlsm
 ```
 
-## Files
+## Project Files
 - `NovaRetail_Data_Cleaning.sql` — SQL data-quality checks and validation.
 - `NovaRetail_Exploratory_Analysis.sql` — SQL queries for overall, product, regional, and monthly analysis.
 - `Nova_Retail_Sales_Dashboard.xlsm` — Excel dashboard workbook.
