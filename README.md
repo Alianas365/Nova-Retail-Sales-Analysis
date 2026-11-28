@@ -1,5 +1,5 @@
 # Nova Retail Sales Performance Analysis
-
+![Nova Retail Dashboard](dashboard.png)
 ## Project Overview
 This project analyzes a sample retail sales dataset for Nova Retail covering January to March 2026. The objective is to assess sales and profitability, validate data quality, and identify performance patterns across products, regions, and months.
 
