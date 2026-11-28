@@ -74,7 +74,7 @@ The SQL analysis covers:
 5. Open `Nova_Retail_Sales_Dashboard.xlsm` in Excel to explore the dashboard.
 
 ## Repository Structure
-
+├── dashboard.png
 ```text
 Nova-Retail-Sales-Analysis/
 ├── README.md
