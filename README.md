@@ -1,97 +1,152 @@
-# Nova Retail Sales Performance Analysis
-![Nova Retail Dashboard](dashboard.png)
+# Nova Retail | Sales Performance Analysis
+
 ## Project Overview
-This project analyzes a sample retail sales dataset for Nova Retail covering January to March 2026. The objective is to assess sales and profitability, validate data quality, and identify performance patterns across products, regions, and months.
 
-> **Dataset note:** Nova Retail is a fictional training case. The dataset contains 20 sample transactions, and all monetary values are in EGP.
+This project analyzes Nova Retail's sales data to evaluate business performance, profitability, product performance, and return activity.
 
-## Tools Used
-- **Microsoft Excel:** Data preparation, PivotTables, interactive dashboard, and slicers.
-- **SQL Server (T-SQL):** Data cleaning checks, data validation, and exploratory data analysis.
+The project follows an end-to-end data analysis workflow using **Excel, SQL Server, Python, and Power BI**, with consistent data and validated results across tools.
 
-## Dataset
-The dataset includes:
+The dataset covers the period from **January 1, 2025, to December 31, 2025**.
+
+> **Dataset Note:** Nova Retail is a fictional business case created for portfolio and analytical practice. All monetary values are in EGP.
+
+## Business Objectives
+
+- Evaluate overall sales and profitability.
+- Identify high-performing and low-performing products and categories.
+- Compare performance across regions and sales channels.
+- Analyze monthly sales and profit trends.
+- Understand product returns and their impact on performance.
+- Present actionable business insights and recommendations.
+
+## Tools & Technologies
+
+- **Microsoft Excel:** Data cleaning, PivotTables, KPI analysis, and interactive dashboard.
+- **SQL Server (T-SQL):** Data cleaning, validation, and exploratory data analysis.
+- **Python:** Data preparation, analysis, and visualization using Pandas and Matplotlib.
+- **Power BI:** Interactive dashboard, DAX measures, KPI tracking, and business reporting.
+
+## Dataset Overview
+
+The original dataset contains **5,010 records** and 12 columns, including:
+
 - OrderID and OrderDate
 - Region, Category, and Product
 - Quantity, UnitPrice, and UnitCost
-- Calculated fields: Revenue, Total_Cost, and Profit
+- DiscountPct
+- PaymentMethod
+- SalesChannel
+- CustomerSegment
 
-## Data Cleaning & Validation
-The SQL cleaning script includes checks for:
-- Duplicate records and duplicate OrderIDs
-- NULL and blank values
-- Whitespace in text fields
-- Date range and year consistency
-- Non-positive quantities, unit prices, and unit costs
-- Consistency of calculated Revenue, Total_Cost, and Profit
-- Unusual numeric ranges and basic business logic, including unit cost compared with unit price
+After data cleaning:
+- 10 duplicate records were removed.
+- 18 missing Region values were standardized as `Unknown`.
+- Text fields were standardized.
+- Data types and numerical ranges were validated.
+- Negative quantities were retained because they represent product returns.
 
-The working table was kept separate from the original imported table.
+The cleaned dataset contains **5,000 records** and **3,000 distinct orders**.
 
-## Exploratory Data Analysis
-The SQL analysis covers:
-- Overall revenue, profit, order count, units sold, and profit margin
-- Performance by product
-- Performance by region
-- Monthly revenue, profit, quantity, and profit margin
-- Performance by category, and profit margin by product and region
-- Product ranking, revenue share, and month-over-month change using window functions
+## Data Preparation & Calculations
 
-## Key Results
+The following calculated fields were used:
+
+- **Sales:** UnitPrice × Quantity × (1 − DiscountPct)
+- **Total Cost:** UnitCost × Quantity
+- **Profit:** Sales − Total Cost
+- **Profit Margin:** Total Profit ÷ Total Sales
+
+Negative values resulting from returns were preserved to reflect their impact on net performance.
+
+## Key Performance Indicators
 
 | KPI | Result |
 |---|---:|
-| Total Revenue | EGP 302,200 |
-| Total Profit | EGP 72,535 |
-| Total Orders | 20 |
-| Overall Profit Margin | 24.0% |
+| Total Sales | EGP 52,688,960.20 |
+| Total Cost | EGP 38,800,358.32 |
+| Total Profit | EGP 13,888,601.88 |
+| Profit Margin | 26.36% |
+| Total Orders | 3,000 |
+| Net Quantity | 10,319 |
+| Returned Units | 125 |
+| Return Transactions | 59 |
 
-### Monthly Performance
+*Profit represents product-level gross profit before operating expenses.*
 
-| Month (2026) | Revenue (EGP) | Profit (EGP) | Units Sold |
-|---|---:|---:|---:|
-| January | 111,150 | 26,290 | 102 |
-| February | 93,350 | 25,920 | 112 |
-| March | 97,700 | 20,325 | 38 |
+## Analysis Performed
 
-### Key Insights
-- **Laptops drive revenue but earn a low margin:** 41.4% of revenue and 27.6% of profit, at a 16.0% margin.
-- **March was the weakest month for margin:** 20.8%, compared with 27.8% in February. Laptops and monitors made up about 84% of March revenue.
-- **Office Supplies has the highest margin but little revenue:** 56.9% margin on 2.4% of revenue.
-- **Electronics is the largest category:** 74.0% of revenue, with a 20.8% margin.
-- **Mansoura leads on revenue** (EGP 112,900), while Alexandria has the highest margin (25.6%).
+### Excel
+- Data cleaning and validation.
+- Monthly performance analysis.
+- Category, regional, and product analysis.
+- Sales channel analysis.
+- Returns analysis.
+- KPI summary and interactive dashboard.
 
-### Recommendations to Test
-- Offer accessories (mouse, keyboard) alongside laptops to see whether this lifts the margin per order.
-- Track the product mix each month, not only total revenue, because it affects profit.
-- Collect more data before acting: 20 transactions are too few to confirm a trend (March has only 4).
+### SQL
+- Data quality checks and duplicate removal.
+- Handling missing and inconsistent values.
+- Calculated sales, cost, and profit fields.
+- Monthly performance analysis.
+- Regional and category performance.
+- Product and sales channel analysis.
+- Discount and returns analysis.
 
-## How to Run
-1. Open SQL Server Management Studio.
-2. Run `NovaRetail_Setup.sql` to create the database and load the data.
-3. Run `NovaRetail_Data_Cleaning.sql`.
-4. Run `NovaRetail_Exploratory_Analysis.sql`.
-5. Open `Nova_Retail_Sales_Dashboard.xlsm` in Excel to explore the dashboard.
+### Python
+- Data inspection and preparation using Pandas.
+- Data quality validation.
+- Exploratory Data Analysis.
+- Business-focused aggregations and visualizations.
+
+### Power BI
+- Interactive sales performance dashboard.
+- KPI cards and DAX measures.
+- Monthly sales and profit trends.
+- Category, region, and sales channel comparisons.
+- Top 5 products by sales.
+- Interactive filters for date, region, and category.
+
+## Business Insights & Recommendations
+
+The analysis focuses on understanding not only how much the business sells, but also how sales translate into profit.
+
+Key areas for business decisions include:
+
+- Monitoring product profitability instead of relying on revenue alone.
+- Reviewing regional and channel performance to identify growth opportunities.
+- Investigating the relationship between discounts and profitability.
+- Monitoring product returns to identify potential quality or customer satisfaction issues.
+- Tracking monthly performance to identify changes in sales and profit.
+
+Recommendations should be evaluated against additional business data before implementation.
 
 ## Repository Structure
 
 ```text
 Nova-Retail-Sales-Analysis/
-├── README.md
-├── dashboard.png
-├── NovaRetail_Sales.csv
-├── NovaRetail_Setup.sql
-├── NovaRetail_Data_Cleaning.sql
-├── NovaRetail_Exploratory_Analysis.sql
-└── Nova_Retail_Sales_Dashboard.xlsm
+│
+├── Excel/
+│   ├── Nova_Retail_Expanded.xlsx
+│   └── README.md
+│
+├── SQL/
+│   ├── NovaRetail_Expanded_Data_Cleaning.sql
+│   ├── NovaRetail_Expanded_Exploratory_Analysis.sql
+│   └── README.md
+│
+├── Python/
+│   ├── Nova_Retail_Expanded_Analysis.ipynb
+│   └── README.md
+│
+├── PowerBI/
+│   ├── Nova_Retail_Expanded.pbix
+│   └── README.md
+│
+└── README.md
 ```
 
-## Project Files
-- `NovaRetail_Sales.csv` — The 20 sample transactions.
-- `NovaRetail_Setup.sql` — Creates the database and tables and loads the data.
-- `NovaRetail_Data_Cleaning.sql` — SQL data-quality checks and validation.
-- `NovaRetail_Exploratory_Analysis.sql` — SQL queries for overall, product, regional, and monthly analysis.
-- `Nova_Retail_Sales_Dashboard.xlsm` — Excel dashboard workbook.
+## Project Purpose
 
-## Notes
-This is a portfolio learning project using a small sample dataset. Findings describe this dataset only and should not be interpreted as actual business results.
+This project demonstrates practical data analysis skills across multiple tools, including data cleaning, validation, exploratory analysis, visualization, and business insight generation.
+
+The objective is to demonstrate an end-to-end analytical workflow suitable for real-world business reporting and decision support.
