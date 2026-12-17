@@ -104,7 +104,7 @@ Negative values resulting from returns were preserved to reflect their impact on
 - Monthly sales and profit trends.
 - Category, region, and sales channel comparisons.
 - Top 5 products by sales.
-- Interactive filters for date, region, and category.
+- Interactive filters for date and category.
 
 ## Business Insights & Recommendations
 
