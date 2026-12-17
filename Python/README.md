@@ -46,7 +46,7 @@ The notebook investigates:
 ## How to Run
 1. Install the required libraries:
    `pip install pandas matplotlib`
-2. Place `Nova_Retail_Expanded_Raw_Dataset_v2.csv` inside a folder named `data`, next to the notebook.
+2. 2. Keep the repository folder structure unchanged. The raw CSV should be in the root-level `Data` folder; the notebook reads it from `../Data/Nova_Retail_Expanded_Raw_Dataset_v2.csv`..
 3. Run the notebook cells from top to bottom.
 
 The notebook exports the cleaned dataset as `clean_sales.csv` and saves visualizations in an `images` folder.
